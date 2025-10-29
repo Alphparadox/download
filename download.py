@@ -1,9 +1,16 @@
 import os
 from transformers import AutoProcessor, LlavaForConditionalGeneration
 
-MODEL_ID = "llava-hf/llava-1.5-7b-hf"
-# Use an absolute path in your home directory
-SAVE_PATH = "/home/naveenkumar/load/llava-model-local"
+# =============================================================================
+# ⚡ NEW "BEST" 13B MODEL ⚡
+# This is the LLaVA 1.6 model, which has the best reasoning.
+# =============================================================================
+MODEL_ID = "llava-hf/llava-v1.6-vicuna-13b-hf"
+
+# A new save path for the 13B model
+SAVE_PATH = "/home/naveenkumar/load/llava-v1.6-vicuna-13b"
+# =============================================================================
+
 
 if os.path.exists(SAVE_PATH):
     print(f"Directory {SAVE_PATH} already exists. Skipping download.")
