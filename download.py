@@ -2,14 +2,14 @@ import os
 from transformers import AutoProcessor, LlavaForConditionalGeneration
 
 # =============================================================================
-# ⚡ NEW "BEST" 13B MODEL ⚡
-# This is the LLaVA 1.6 model, which has the best reasoning.
+# ⚡ This is the 13B model ID you wanted
 # =============================================================================
 MODEL_ID = "llava-hf/llava-v1.6-vicuna-13b-hf"
 
-# A new save path for the 13B model
-SAVE_PATH = "/home/naveenkumar/load/llava-v1.6-vicuna-13b"
 # =============================================================================
+# ⚡ This is the NEW save path for the 13B model
+# =============================================================================
+SAVE_PATH = "/home/naveenkumar/load/llava-v1.6-vicuna-13b"
 
 
 if os.path.exists(SAVE_PATH):
@@ -22,6 +22,7 @@ else:
     processor.save_pretrained(SAVE_PATH)
     
     # Download and save model
+    # ❗ This is a very large download (over 25GB) and will take time.
     model = LlavaForConditionalGeneration.from_pretrained(MODEL_ID)
     model.save_pretrained(SAVE_PATH)
     
